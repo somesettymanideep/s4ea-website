@@ -1,0 +1,10 @@
+# Jekyll configuration
+# Exclude folders that contain agent skills, source files, or node_modules
+exclude:
+  - agent
+  - .agents
+  - .claude
+  - .lovable
+  - node_modules
+  - src
+  - public

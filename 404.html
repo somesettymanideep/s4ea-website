@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <base href="/" />
+    <title>Studio for Eclectic Architecture</title>
+    <script>
+      (function() {
+        var pathname = window.location.pathname;
+        if (pathname.indexOf("/share-the-file") === 0) {
+          pathname = pathname.substring("/share-the-file".length);
+        }
+        if (!pathname || pathname === "/" || pathname === "/index.html") {
+          window.location.replace("/");
+          return;
+        }
+        var validRoutes = [
+          "/about",
+          "/about-copy",
+          "/careers",
+          "/contact",
+          "/admin",
+          "/admin/login",
+          "/admin/signup",
+          "/reset-password",
+          "/projects",
+          "/projects/architecture",
+          "/projects/interior",
+          "/projects/landscape",
+          "/projects/bim",
+          "/projects/bim-copy",
+          "/projects/rega-prime",
+          "/projects/sarika-estate",
+          "/projects/mantralayam",
+          "/projects/krishna-sindhura-hospital",
+          "/projects/gangadhar-estate",
+          "/projects/kishore-jain-kms-infra",
+          "/projects/sravya-residence",
+          "/projects/mallikarjun-reddy-residence",
+          "/projects/chandramouli-architecture",
+          "/projects/matysa-villa-architecture",
+          "/projects/evergreen-nunna",
+          "/projects/usha-guru",
+          "/projects/avani-architecture",
+          "/projects/naksthravnam",
+          "/projects/laiton-crafts",
+          "/projects/mallikarjun-reddy-landscape",
+          "/projects/matysa-villa-landscape",
+          "/projects/evergreen-nunna-landscape",
+          "/projects/avani",
+          "/projects/chandramouli",
+          "/projects/kishore-jain-duplex",
+          "/projects/mallikarjun-reddy-interior",
+          "/projects/matysa-villa",
+          "/projects/srinidhi-weekend-homes",
+          "/projects/manjunath-interiors",
+          "/projects/pavani-residence",
+          "/projects/sweet-stories",
+          "/projects/kanakadurga-enterprises"
+        ];
+        for (var i = 0; i < validRoutes.length; i++) {
+          if (pathname === validRoutes[i]) {
+            window.location.replace(validRoutes[i] + "/" + window.location.search + window.location.hash);
+            return;
+          }
+        }
+        window.location.replace("/");
+      })();
+    </script>
+  </head>
+  <body>
+    <p>Redirecting to <a href="/">Studio for Eclectic Architecture</a>...</p>
+  </body>
+</html>
