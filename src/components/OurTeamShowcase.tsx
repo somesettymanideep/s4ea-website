@@ -113,7 +113,7 @@ export default function OurTeamShowcase({
   const touchStartX = useRef<number | null>(null);
   const [isRevealed, setIsRevealed] = useState(false);
   const [selectedMember, setSelectedMember] = useState<TeamMemberCard | null>(null);
-  const [visibleCount, setVisibleCount] = useState<number>(getVisibleColumnCount);
+  const [visibleCount, setVisibleCount] = useState<number>(4);
   const [activeIndex, setActiveIndex] = useState(0);
   const [isHovered, setIsHovered] = useState(false);
   const [isFocused, setIsFocused] = useState(false);
