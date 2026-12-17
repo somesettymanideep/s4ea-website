@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { execSync } from "node:child_process";
+import { execFileSync, execSync } from "node:child_process";
 
 const isLovableSandbox =
   process.env.LOVABLE_SANDBOX === "1" || Boolean(process.env.DEV_SERVER__PROJECT_PATH);
@@ -227,7 +227,62 @@ async function main() {
   fs.writeFileSync(path.join(distDir, "404.html"), buildNotFoundHtml(["/projects", ...routes]), "utf-8");
   fs.writeFileSync(path.join(distDir, ".htaccess"), buildHtaccess(), "utf-8");
 
+  optimizeDistImages(distDir);
+
   console.log(`Ready for cPanel deployment in dist/ (${routes.length} routes prerendered).`);
+}
+
+function optimizeDistImages(distDir) {
+  const pyScript = [
+    "import os, sys",
+    "from PIL import Image, ImageOps",
+    "dist_dir = sys.argv[1]",
+    "saved = 0",
+    "optimized = 0",
+    "for sub in ('assets', 'images'):",
+    "    folder = os.path.join(dist_dir, sub)",
+    "    if not os.path.isdir(folder): continue",
+    "    for dirpath, _, filenames in os.walk(folder):",
+    "        for name in filenames:",
+    "            p = os.path.join(dirpath, name)",
+    "            ext = os.path.splitext(name)[1].lower()",
+    "            if ext not in ('.jpg', '.jpeg', '.png', '.webp'): continue",
+    "            orig = os.path.getsize(p)",
+    "            if orig < 200 * 1024: continue",
+    "            try:",
+    "                os.chmod(p, 0o666)",
+    "                with Image.open(p) as im:",
+    "                    im = ImageOps.exif_transpose(im)",
+    "                    max_dim = 2200 if 'floor' in name.lower() else 1800",
+    "                    if max(im.size) > max_dim: im.thumbnail((max_dim, max_dim), Image.Resampling.LANCZOS)",
+    "                    tmp = p + '.tmp'",
+    "                    if ext in ('.jpg', '.jpeg'):",
+    "                        if im.mode in ('RGBA', 'P', 'LA'): im = im.convert('RGB')",
+    "                        im.save(tmp, format='JPEG', quality=82, optimize=True, progressive=True)",
+    "                    elif ext == '.webp':",
+    "                        im.save(tmp, format='WEBP', quality=82, method=4)",
+    "                    else:",
+    "                        if 'floor' in name.lower() or 'logo' in name.lower():",
+    "                            im.save(tmp, format='PNG', optimize=True, compress_level=9)",
+    "                        else:",
+    "                            im.convert('RGBA').quantize(colors=256, method=Image.Quantize.FASTOCTREE).save(tmp, format='PNG', optimize=True, compress_level=9)",
+    "                new_size = os.path.getsize(tmp)",
+    "                if new_size < orig:",
+    "                    os.replace(tmp, p)",
+    "                    saved += orig - new_size",
+    "                    optimized += 1",
+    "                else:",
+    "                    os.remove(tmp)",
+    "            except Exception:",
+    "                if os.path.exists(p + '.tmp'): os.remove(p + '.tmp')",
+    "print(f'Optimized {optimized} image(s), saved {saved / (1024 * 1024):.2f} MB')",
+  ].join("\n");
+
+  try {
+    execFileSync("python", ["-c", pyScript, distDir], { stdio: "inherit" });
+  } catch {
+    console.log("Skipping Pillow image optimization (Python/Pillow unavailable)");
+  }
 }
 
 main().catch((error) => {
