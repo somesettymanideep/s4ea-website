@@ -9,6 +9,10 @@ import testimonialOneImg from "@/assets/testimonial-1-sree-kms-infraas.png";
 import testimonialTwoImg from "@/assets/testimonial-2-badrinath.jpg";
 import testimonialThreeImg from "@/assets/testimonial-3-pavani.jpg";
 import testimonialFourImg from "@/assets/testimonial-4-manjula-rao.jpg";
+import testimonialFiveImg from "@/assets/testimonial-5-sandeep.jpg";
+import testimonialSixImg from "@/assets/testimonial-6-srihari.jpg";
+import testimonialSevenImg from "@/assets/testimonial-7-jagath.jpg";
+import testimonialEightImg from "@/assets/testimonial-8-prasad.jpg";
 
 const testimonials = [
   {
@@ -42,6 +46,38 @@ const testimonials = [
     portrait: testimonialFourImg,
     isLogo: false,
     alt: "Portrait for Manjula Rao testimonial",
+  },
+  {
+    quote: "What impressed us most was their ability to combine modern aesthetics with practical functionality. The design was thoughtful, innovative, and perfectly aligned with our requirements. The team maintained professionalism throughout and made sure every detail was carefully considered.",
+    name: "Sandeep",
+    role: "Client",
+    portrait: testimonialFiveImg,
+    isLogo: false,
+    alt: "Portrait of client Sandeep",
+  },
+  {
+    quote: "We approached the team for the design of our villa, including the interiors. They understood what we were looking for and made sure the architecture and interiors worked well together. We appreciated the thought they put into the layouts, materials and smaller details. The design feels very much like us, and we're happy with how everything has come together.",
+    name: "Srihari",
+    role: "Client",
+    portrait: testimonialSixImg,
+    isLogo: false,
+    alt: "Portrait of client Srihari",
+  },
+  {
+    quote: "We had a rough idea of what we wanted, but weren't sure how to bring it all together. The team understood our requirements quite well and came up with a design that worked for our family. We especially liked how they paid attention to the layout and use of space.",
+    name: "Jagath",
+    role: "Client",
+    portrait: testimonialSevenImg,
+    isLogo: false,
+    alt: "Portrait of client Jagath",
+  },
+  {
+    quote: "We wanted interiors that reflected our personality while maintaining elegance and comfort. The team brought our ideas to life beautifully. From material selection to lighting and furniture details, everything was thoughtfully planned. Our space now feels sophisticated, warm, and truly like home.",
+    name: "Prasad",
+    role: "Client",
+    portrait: testimonialEightImg,
+    isLogo: false,
+    alt: "Portrait of client Prasad",
   },
 ];
 

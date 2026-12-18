@@ -4,10 +4,18 @@ import { getHomeUrl } from "@/lib/utils";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Studio – Architecture" },
-      { name: "description", content: "Studio for Eclectic Architecture homepage." },
-      { property: "og:title", content: "Studio – Architecture" },
-      { property: "og:description", content: "Studio for Eclectic Architecture homepage." },
+      { title: "Best Architecture Company in Vijayawada | Eclectic Architecture" },
+      {
+        name: "description",
+        content:
+          "Looking for the best architecture company in Vijayawada? Studio for Eclectic Architecture offers architecture, interior design, landscaping & RERA consultancy.",
+      },
+      { property: "og:title", content: "Best Architecture Company in Vijayawada | Eclectic Architecture" },
+      {
+        property: "og:description",
+        content:
+          "Looking for the best architecture company in Vijayawada? Studio for Eclectic Architecture offers architecture, interior design, landscaping & RERA consultancy.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],

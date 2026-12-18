@@ -147,13 +147,15 @@ async function uploadResumeForDownload(resumeFile: File | null): Promise<string 
 
     const signed = await supabase.storage
       .from("resumes")
-      .createSignedUrl(upload.data.path, SEVEN_DAYS_SECONDS);
+      .createSignedUrl(upload.data.path, SEVEN_DAYS_SECONDS, { download: resumeFile.name });
 
     if (!signed.error && signed.data?.signedUrl) {
       return signed.data.signedUrl;
     }
 
-    const pub = supabase.storage.from("resumes").getPublicUrl(upload.data.path);
+    const pub = supabase.storage
+      .from("resumes")
+      .getPublicUrl(upload.data.path, { download: resumeFile.name });
     return pub.data?.publicUrl ?? null;
   } catch {
     return null;
@@ -325,6 +327,9 @@ export async function deliverCareerApplication(
     };
 
     const resumeDownloadUrl = await uploadResumeForDownload(resumeFile);
+    const resolvedResumeUrl =
+      resumeDownloadUrl ??
+      "Storage link unavailable — attach via EmailJS dynamic file (my_file) or create public/signed 'resumes' bucket in Supabase";
 
     const templateParams: Record<string, string> = {
       to_email: NOTIFICATION_EMAIL,
@@ -339,9 +344,8 @@ export async function deliverCareerApplication(
       portfolio_url: portfolioLink,
       resume_file_name: application.resumeFileName,
       resume_file_size: formatResumeFileSize(application.resumeFileSize),
-      resume_download_url:
-        resumeDownloadUrl ??
-        "Storage link unavailable — attach via EmailJS dynamic file (my_file) or create public/signed 'resumes' bucket in Supabase",
+      resume_download_url: resolvedResumeUrl,
+      resume_url: resolvedResumeUrl,
       role_thought: application.roleThought?.trim() || "Not provided",
       philosophy_note: application.philosophyNote?.trim() || "Not provided",
       subject: `SEA Career Application · ${roleTitle} — ${application.fullName}`,

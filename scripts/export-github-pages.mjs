@@ -95,9 +95,11 @@ async function runFullBuildAndExport() {
     fs.cpSync('public/fonts', 'fonts', { recursive: true });
     console.log('Copied public/fonts -> ./fonts');
   }
-  if (fs.existsSync('public/favicon.svg')) {
-    fs.copyFileSync('public/favicon.svg', 'favicon.svg');
-    console.log('Copied public/favicon.svg -> ./favicon.svg');
+  for (const iconFile of ['favicon.png', 'favicon.ico', 'favicon.svg']) {
+    if (fs.existsSync(`public/${iconFile}`)) {
+      fs.copyFileSync(`public/${iconFile}`, iconFile);
+      console.log(`Copied public/${iconFile} -> ./${iconFile}`);
+    }
   }
   // Ensure .nojekyll and CNAME exist
   fs.writeFileSync('.nojekyll', '', 'utf-8');

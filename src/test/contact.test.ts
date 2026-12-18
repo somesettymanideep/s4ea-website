@@ -30,13 +30,17 @@ describe("Contact enquiries", () => {
     ]);
   });
   it("shows the Vijayawada branch at the client-supplied address", () => {
-    expect(STUDIO_BRANCHES.find(branch => branch.id === "branch-vijayawada")?.address)
+    const vijayawada = STUDIO_BRANCHES.find(branch => branch.id === "branch-vijayawada");
+    expect(vijayawada?.address)
       .toBe("Flat No: 101, Sri Sai Nilayam, Chandramoulipuram, ADJ. HDFC Bank, BENZ Circle, Vijayawada, Andhra Pradesh, India- 520 010");
+    expect(vijayawada?.directionsUrl).toBe("https://maps.app.goo.gl/TCANGCHYDfFgM8m66");
   });
-  it("lists Bangalore as a branch without inventing a street address", () => {
+  it("shows the Bangalore branch at the client-supplied address", () => {
     const bangalore = STUDIO_BRANCHES.find(branch => branch.id === "branch-bangalore");
     expect(bangalore?.city).toBe("Bangalore, Karnataka");
-    expect(bangalore?.address).toBeUndefined();
-    expect(STUDIO_BRANCHES.filter(branch => branch.address).map(branch => branch.id)).toEqual(["branch-vijayawada"]);
+    expect(bangalore?.address).toBe("No. 2041, 17th Main, 2nd cross, HAL 2nd stage, Indiranagar, 80 feet road, Bangalore, Karnataka- 560038");
+    expect(bangalore?.directionsUrl).toBe("https://maps.app.goo.gl/8AcuqasrF9h6tGeX8");
+    expect(STUDIO_LOCATIONS.find(location => location.id === "head-office")?.directionsUrl).toBe("https://maps.app.goo.gl/niDbnn9jyvPwicgG7");
+    expect(STUDIO_BRANCHES.filter(branch => branch.address).map(branch => branch.id)).toEqual(["branch-vijayawada", "branch-bangalore"]);
   });
 });

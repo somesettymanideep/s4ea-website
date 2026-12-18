@@ -7,7 +7,10 @@ import gundaPadmaImg from "@/assets/gunda Padma.png";
 import deepuDivakaranImg from "@/assets/deepu divakaran.png";
 import bopannaImg from "@/assets/bopanna.jpg";
 import vedaKuchipudiImg from "@/assets/Veda kuchipudi.png";
-import sudhaParameshImg from "@/assets/Sudha Paramesh Sr. Architect.png";
+import sudhaParameshImg from "@/assets/Sudha Sr. Architect.png";
+import raviImg from "@/assets/Ravi - Site Supervisor.png";
+import yaminiImg from "@/assets/Yamini - Admin Manager.png";
+import faizImg from "@/assets/faiz- office-assitant.png";
 
 const AUTOPLAY_INTERVAL_MS = 5000;
 
@@ -84,6 +87,33 @@ export const OUR_TEAM_MEMBERS: TeamMemberCard[] = [
     alt: "Sudha Paramesh, Sr. Architect portrait",
     bio: "Leading senior architectural design, spatial planning, and comprehensive project execution across diverse typologies.",
     specialization: "Senior Architectural Leadership",
+  },
+  {
+    id: "ravi",
+    name: "Ravi",
+    role: "SITE SUPERVISOR",
+    image: raviImg,
+    alt: "Ravi, Site Supervisor portrait",
+    bio: "Overseeing on-site construction execution, contractor coordination, quality checks, and day-to-day site supervision.",
+    specialization: "Site Supervision & Execution",
+  },
+  {
+    id: "yamini",
+    name: "Yamini",
+    role: "ADMIN MANAGER",
+    image: yaminiImg,
+    alt: "Yamini, Admin Manager portrait",
+    bio: "Managing studio administration, internal coordination, documentation workflows, and team support operations.",
+    specialization: "Administration & Operations",
+  },
+  {
+    id: "faiz",
+    name: "Faiz",
+    role: "OFFICE ASSISTANT",
+    image: faizImg,
+    alt: "Faiz, Office Assistant portrait",
+    bio: "Supporting daily studio operations, office logistics, and seamless coordination across project teams.",
+    specialization: "Office Support & Logistics",
   },
 ];
 

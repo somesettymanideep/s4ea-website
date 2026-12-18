@@ -9,7 +9,7 @@ describe("testimonial playback", () => {
   afterEach(() => { cleanup(); vi.useRealTimers(); });
   const advance = () => act(() => { vi.advanceTimersByTime(8000); });
 
-  it("advances slowly and loops through all four client testimonials", () => {
+  it("advances slowly and loops through all eight client testimonials", () => {
     render(<SeaPeopleSections />);
     expect(screen.getByRole("heading", { name: "Sree KMS Infraas" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Badrinath" })).toBeInTheDocument();
@@ -21,6 +21,18 @@ describe("testimonial playback", () => {
     advance();
     expect(screen.getByRole("button", { name: "Show testimonial 3" })).toHaveAttribute("aria-pressed", "true");
     expect(screen.getByRole("heading", { name: "Manjula Rao" })).toBeInTheDocument();
+    advance();
+    expect(screen.getByRole("button", { name: "Show testimonial 4" })).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByRole("heading", { name: "Sandeep" })).toBeInTheDocument();
+    advance();
+    expect(screen.getByRole("button", { name: "Show testimonial 5" })).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByRole("heading", { name: "Srihari" })).toBeInTheDocument();
+    advance();
+    expect(screen.getByRole("button", { name: "Show testimonial 6" })).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByRole("heading", { name: "Jagath" })).toBeInTheDocument();
+    advance();
+    expect(screen.getByRole("button", { name: "Show testimonial 7" })).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByRole("heading", { name: "Prasad" })).toBeInTheDocument();
     for (let index = 0; index < 2; index++) advance();
     expect(screen.getByRole("button", { name: "Show testimonial 1" })).toHaveAttribute("aria-pressed", "true");
   });
@@ -28,12 +40,12 @@ describe("testimonial playback", () => {
     render(<SeaPeopleSections parts="testimonials" testimonialStyle="editorial" />);
     advance();
     expect(screen.getByRole("button", { name: "Show testimonial 2" })).toHaveAttribute("aria-pressed", "true");
-    fireEvent.click(screen.getByRole("button", { name: "Show testimonial 4" }));
-    expect(screen.getByRole("heading", { name: "Manjula Rao" })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Show testimonial 8" }));
+    expect(screen.getByRole("heading", { name: "Prasad" })).toBeInTheDocument();
     advance();
     expect(screen.getByRole("button", { name: "Show testimonial 1" })).toHaveAttribute("aria-pressed", "true");
     fireEvent.click(screen.getByRole("button", { name: "Previous testimonial" }));
-    expect(screen.getByRole("button", { name: "Show testimonial 4" })).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByRole("button", { name: "Show testimonial 8" })).toHaveAttribute("aria-pressed", "true");
   });
   it("pauses on interaction and resumes after leaving", () => {
     render(<SeaPeopleSections />);

@@ -31,16 +31,16 @@ describe("OurTeamShowcase", () => {
     expect(heading).toHaveTextContent("THE MINDS THAT MAKE SEAIPL");
   });
 
-  it("renders all 7 team member cards in the carousel track without blazer placeholder cards", () => {
+  it("renders all 10 team member cards in the carousel track without blazer placeholder cards", () => {
     const { container } = render(<OurTeamShowcase />);
 
     const grid = container.querySelector(".sea-ourteam-grid");
     expect(grid).toBeInTheDocument();
 
     const cards = container.querySelectorAll(".sea-ourteam-card");
-    expect(cards.length).toBe(7);
+    expect(cards.length).toBe(10);
 
-    expect(OUR_TEAM_MEMBERS).toHaveLength(7);
+    expect(OUR_TEAM_MEMBERS).toHaveLength(10);
     expect(screen.getByText("Harika")).toBeInTheDocument();
     expect(screen.getByText("CUSTOMER RELATIONSHIP MANAGER")).toBeInTheDocument();
     expect(screen.getByText("Venkatramana")).toBeInTheDocument();
@@ -54,6 +54,12 @@ describe("OurTeamShowcase", () => {
     expect(screen.getByText("JR. ARCHITECT")).toBeInTheDocument();
     expect(screen.getByText("Sudha Paramesh")).toBeInTheDocument();
     expect(screen.getAllByText("SR. ARCHITECT")).toHaveLength(2);
+    expect(screen.getByText("Ravi")).toBeInTheDocument();
+    expect(screen.getByText("SITE SUPERVISOR")).toBeInTheDocument();
+    expect(screen.getByText("Yamini")).toBeInTheDocument();
+    expect(screen.getByText("ADMIN MANAGER")).toBeInTheDocument();
+    expect(screen.getByText("Faiz")).toBeInTheDocument();
+    expect(screen.getByText("OFFICE ASSISTANT")).toBeInTheDocument();
     expect(screen.queryByText("Team Member Name")).toBeNull();
   });
 
@@ -61,7 +67,7 @@ describe("OurTeamShowcase", () => {
     const { container } = render(<OurTeamShowcase />);
 
     const watermarks = container.querySelectorAll(".sea-ourteam-watermark");
-    expect(watermarks.length).toBe(7);
+    expect(watermarks.length).toBe(10);
     watermarks.forEach((wm) => {
       expect(wm).toHaveTextContent("SEA");
     });
@@ -91,8 +97,8 @@ describe("OurTeamShowcase", () => {
     });
     expect(screen.getByRole("button", { name: "Show team slide 2" })).toHaveAttribute("aria-pressed", "true");
 
-    // Advance through the remaining desktop positions (4 total positions: 0..3) and loop back to 1
-    for (let step = 0; step < 3; step++) {
+    // Advance through the remaining desktop positions (7 total positions: 0..6) and loop back to 1
+    for (let step = 0; step < 6; step++) {
       act(() => {
         vi.advanceTimersByTime(5000);
       });

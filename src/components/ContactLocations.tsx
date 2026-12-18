@@ -158,7 +158,7 @@ export default function ContactLocations() {
                         </>
                       )}
                       {office.address && (
-                        <a href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(office.address)}`} target="_blank" rel="noopener noreferrer">
+                        <a href={office.directionsUrl ?? `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(office.address)}`} target="_blank" rel="noopener noreferrer">
                           <MapPin size={15} aria-hidden="true" />Get Directions<ArrowUpRight size={14} aria-hidden="true" />
                         </a>
                       )}

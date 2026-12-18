@@ -224,6 +224,33 @@ describe("Form delivery via EmailJS & optional Formspree", () => {
     );
   });
 
+  it("requests forced file download filename on Supabase signed and public URLs", async () => {
+    storageMock.createSignedUrl.mockResolvedValueOnce({
+      data: null,
+      error: { message: "RLS denied" },
+    });
+    const fetchMock = vi.fn().mockResolvedValue({
+      ok: true,
+      status: 200,
+      text: async () => "OK",
+    });
+    vi.stubGlobal("fetch", fetchMock);
+    const resumeFile = new File(["%PDF-1.4"], "Ananya_CV.pdf", { type: "application/pdf" });
+
+    const result = await deliverCareerApplication(sampleCareerApplication, resumeFile);
+
+    expect(result).toEqual({ delivered: true, provider: "emailjs" });
+    expect(storageMock.createSignedUrl).toHaveBeenCalledWith(
+      "mock-uuid-Ananya_CV.pdf",
+      604800,
+      { download: "Ananya_CV.pdf" },
+    );
+    expect(storageMock.getPublicUrl).toHaveBeenCalledWith(
+      "mock-uuid-Ananya_CV.pdf",
+      { download: "Ananya_CV.pdf" },
+    );
+  });
+
   it("delivers contact enquiries via Formspree when configured", async () => {
     const fetchMock = vi.fn().mockResolvedValue({ ok: true, status: 200 });
     vi.stubGlobal("fetch", fetchMock);

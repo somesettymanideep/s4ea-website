@@ -31,7 +31,14 @@ describe("Contact presence map", () => {
     expect(screen.getByRole("heading", { name: "Bangalore" })).toBeTruthy();
     expect(screen.getByText(/Begumpet Main Road, Hyderabad/)).toBeTruthy();
     expect(screen.getByText(/BENZ Circle, Vijayawada/)).toBeTruthy();
-    expect(screen.getByText(/Dummy Address — Bangalore, Karnataka/)).toBeTruthy();
+    expect(screen.getByText(/HAL 2nd stage, Indiranagar, 80 feet road, Bangalore, Karnataka- 560038/)).toBeTruthy();
+
+    const directionLinks = screen.getAllByRole("link", { name: /Get Directions/ });
+    expect(directionLinks.map(link => link.getAttribute("href"))).toEqual([
+      "https://maps.app.goo.gl/niDbnn9jyvPwicgG7",
+      "https://maps.app.goo.gl/TCANGCHYDfFgM8m66",
+      "https://maps.app.goo.gl/8AcuqasrF9h6tGeX8",
+    ]);
   });
 
   it("highlights a pin when clicking its office card and restores all office states on Our Locations click without opening a tooltip", () => {

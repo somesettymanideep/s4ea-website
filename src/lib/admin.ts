@@ -579,7 +579,7 @@ create policy "admin manage applications" on public.career_applications for all 
   using ((select auth.uid()) is not null)
   with check ((select auth.uid()) is not null);
 
-insert into storage.buckets (id, name, public) values ('resumes', 'resumes', false) on conflict (id) do nothing;
+insert into storage.buckets (id, name, public) values ('resumes', 'resumes', true) on conflict (id) do update set public = true;
 create policy "public upload resumes" on storage.objects for insert to anon, authenticated with check (bucket_id = 'resumes');
 create policy "admin read resumes" on storage.objects for select to authenticated
   using (bucket_id = 'resumes' and (select auth.uid()) is not null);

@@ -1201,6 +1201,8 @@ html.lenis, html.lenis body { height: auto; }
 .sea-people .people-portrait-choice[data-slot="3"] { width: 12%; height: 12%; top: 0; left: 44%; }
 .sea-people .people-portrait-choice[data-slot="4"] { width: 17%; height: 17%; top: 66%; left: 83%; }
 .sea-people .people-portrait-choice[data-slot="5"] { width: 16%; height: 16%; top: 83%; left: 25%; }
+.sea-people .people-portrait-choice[data-slot="6"] { width: 13%; height: 13%; top: 56%; left: 5%; }
+.sea-people .people-portrait-choice[data-slot="7"] { width: 13%; height: 13%; top: 80%; left: 58%; }
 @media (max-width: 1050px) {
   .sea-people .people-editorial-panel { padding: 24px 0; gap: 5%; min-height: 430px; }
   .sea-people .people-editorial-story blockquote { font-size: 24px; }
@@ -2284,7 +2286,7 @@ html.lenis, html.lenis body { height: auto; }
 .sea-projects-hero-banner-content {
   position: relative;
   z-index: 2;
-  max-width: 1180px;
+  max-width: 1360px;
   margin: 0 auto;
   width: 100%;
   text-align: center;
@@ -2293,13 +2295,13 @@ html.lenis, html.lenis body { height: auto; }
 .sea-projects-hero-banner-title {
   font-family: "Archivo", "Oswald", system-ui, sans-serif;
   font-weight: 800;
-  font-size: clamp(2.2rem, 4.6vw, 4.4rem);
+  font-size: clamp(2.8rem, 6vw, 5.8rem);
   line-height: 1.06;
   letter-spacing: -0.025em;
   color: #ffffff;
   margin: 0 auto;
   text-transform: uppercase;
-  max-width: 1120px;
+  max-width: 1320px;
   text-shadow: 0 4px 30px rgba(0, 0, 0, 0.85), 0 2px 10px rgba(0, 0, 0, 0.95);
 }
 .sea-projects-hero-banner-title .sea-projects-heading-line {
@@ -2374,7 +2376,7 @@ html.lenis, html.lenis body { height: auto; }
     padding: calc(var(--sea-header-height) + 6px) 14px 10px;
   }
   .sea-projects-hero-banner-content { padding: 0 8px; }
-  .sea-projects-hero-banner-title { font-size: clamp(1rem, 4.3vw, 1.4rem); line-height: 1.08; }
+  .sea-projects-hero-banner-title { font-size: clamp(1.2rem, 4.8vw, 1.65rem); line-height: 1.08; }
 }
 
 /* BIM Services page layout scoped under .sea-projects */
@@ -3424,12 +3426,12 @@ html.lenis, html.lenis body { height: auto; }
 .project-information-landscape-container {
   width: 100%;
   padding: clamp(28px, 3vw, 44px) clamp(24px, 3.5vw, 52px);
-  border: 1px solid var(--input);
-  border-left: 3px solid var(--primary);
+  border: 1px solid #006B80;
   border-radius: 12px;
-  background: color-mix(in oklab, var(--sea-awards-background) 55%, #ffffff);
+  background: #006B80;
+  color: #ffffff;
 }
-.project-information-landscape-container p { margin: 0; font-size: clamp(21px, 1.9vw, 30px); line-height: 1.7; }
+.project-information-landscape-container p { margin: 0; font-size: clamp(21px, 1.9vw, 30px); line-height: 1.7; color: inherit; }
 .project-information-landscape-container p + p { margin-top: 22px; }
 .project-information dl { margin: 0; }
 .project-information dl > div { display: grid; grid-template-columns: 1fr 1.3fr; gap: 16px; padding: 28px 0; border-bottom: 1px solid var(--input); }

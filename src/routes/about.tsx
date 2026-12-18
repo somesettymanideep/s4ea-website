@@ -4,10 +4,18 @@ import SeaAbout from "@/components/SeaAbout";
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
-      { title: "About SEA — Studio for Eclectic Architecture" },
-      { name: "description", content: "Meet SEA: architectural vision, structural precision, and thoughtful BIM design. Our history, founder P.V. Naresh Kumar, values, and recognition." },
-      { property: "og:title", content: "About SEA — Built on Vision. Driven by Design." },
-      { property: "og:description", content: "Discover the people, principles, and recognition behind Studio for Eclectic Architecture." },
+      { title: "About Studio for Eclectic Architecture | Hyderabad & Vijayawada" },
+      {
+        name: "description",
+        content:
+          "A leading architecture company in Vijayawada & Hyderabad, blending art and science to create, restore and readapt homes, offices and buildings.",
+      },
+      { property: "og:title", content: "About Studio for Eclectic Architecture | Hyderabad & Vijayawada" },
+      {
+        property: "og:description",
+        content:
+          "A leading architecture company in Vijayawada & Hyderabad, blending art and science to create, restore and readapt homes, offices and buildings.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],

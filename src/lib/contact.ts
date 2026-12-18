@@ -31,6 +31,7 @@ export interface StudioLocation {
   name: string;
   city: string;
   address?: string;
+  directionsUrl?: string;
   placeholderAddress?: string;
   latitude: number;
   longitude: number;
@@ -40,15 +41,14 @@ export interface StudioLocation {
 }
 // Confirmed locations only: corporate office in Hyderabad, projects in Vijayawada.
 export const STUDIO_LOCATIONS: StudioLocation[] = [
-  { id: "head-office", kind: "office", name: "Hyderabad", city: STUDIO_CONTACT.city, latitude: 17.4399, longitude: 78.4667 },
+  { id: "head-office", kind: "office", name: "Hyderabad", city: STUDIO_CONTACT.city, directionsUrl: "https://maps.app.goo.gl/niDbnn9jyvPwicgG7", latitude: 17.4399, longitude: 78.4667 },
   ...SEA_PROJECTS.filter(project => project.location && project.location.includes("Vijayawada")).map(project => ({
     id: project.slug, kind: "project" as const, name: project.title, city: project.location ?? STUDIO_CONTACT.city,
     latitude: 16.5062, longitude: 80.648, slug: project.slug, image: project.image, status: project.status,
   })),
 ];
-// Confirmed branch offices only. Vijayawada has a client-supplied street address;
-// Bangalore is confirmed as a city only (placeholder text shown on Contact until real street address is supplied).
+// Confirmed branch offices with client-supplied street addresses.
 export const STUDIO_BRANCHES: StudioLocation[] = [
-  { id: "branch-vijayawada", kind: "branch", name: "Vijayawada", city: "Vijayawada, Andhra Pradesh", address: "Flat No: 101, Sri Sai Nilayam, Chandramoulipuram, ADJ. HDFC Bank, BENZ Circle, Vijayawada, Andhra Pradesh, India- 520 010", latitude: 16.5062, longitude: 80.648 },
-  { id: "branch-bangalore", kind: "branch", name: "Bangalore", city: "Bangalore, Karnataka", placeholderAddress: "Dummy Address — Bangalore, Karnataka (To be updated)", latitude: 12.9716, longitude: 77.5946 },
+  { id: "branch-vijayawada", kind: "branch", name: "Vijayawada", city: "Vijayawada, Andhra Pradesh", address: "Flat No: 101, Sri Sai Nilayam, Chandramoulipuram, ADJ. HDFC Bank, BENZ Circle, Vijayawada, Andhra Pradesh, India- 520 010", directionsUrl: "https://maps.app.goo.gl/TCANGCHYDfFgM8m66", latitude: 16.5062, longitude: 80.648 },
+  { id: "branch-bangalore", kind: "branch", name: "Bangalore", city: "Bangalore, Karnataka", address: "No. 2041, 17th Main, 2nd cross, HAL 2nd stage, Indiranagar, 80 feet road, Bangalore, Karnataka- 560038", directionsUrl: "https://maps.app.goo.gl/8AcuqasrF9h6tGeX8", latitude: 12.9716, longitude: 77.5946 },
 ];
